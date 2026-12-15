@@ -1,10 +1,24 @@
-import { useSearchParams } from 'react-router';
-import { qs, useApi } from '../api.js';
-import { ProductCard } from '../cards.jsx';
+import { useNavigate, useSearchParams } from 'react-router';
+import { imageUrl, qs, rupiah, useApi } from '../api.js';
+import Masonry from '../Masonry.jsx';
 import { Async, EmptyState, Pagination, useTitle } from '../ui.jsx';
+
+// Fixed per product, so tiles vary in height without waiting for photos to load. Photos are cropped to fit.
+const TILE_HEIGHTS = [750, 900, 660, 820];
+
+const toTile = (p) => ({
+  id: p.id,
+  img: imageUrl('product', p.id, p.imageVersion),
+  width: 600,
+  height: TILE_HEIGHTS[p.id % TILE_HEIGHTS.length],
+  title: p.name,
+  description: [rupiah(p.price), p.category, !p.inStock && 'Stok habis'].filter(Boolean).join(' · '),
+  url: `/produk/${p.id}`,
+});
 
 export default function Catalog() {
   useTitle('Koleksi');
+  const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const q = params.get('q') ?? '';
   const kategori = params.get('kategori') ?? '';
@@ -20,7 +34,7 @@ export default function Catalog() {
     <div className="container page">
       <header className="page-head">
         <h1>Koleksi</h1>
-        <p className="lead">Harga per potong. Ukuran dan warna dipilih di halaman produk.</p>
+        <p className="lead">Harga per potong. Klik foto untuk memilih ukuran dan warna.</p>
       </header>
 
       <div className="filter-bar">
@@ -59,9 +73,19 @@ export default function Catalog() {
         {(d) => (
           <>
             <p className="result-count" aria-live="polite">{d.total} produk</p>
-            <ul className="grid">
-              {d.items.map((p) => <li key={p.id}><ProductCard product={p} /></li>)}
-            </ul>
+            <Masonry
+              className="catalog-masonry"
+              items={d.items.map(toTile)}
+              columnWidth={300}
+              gap={16}
+              captions="always"
+              lightbox={false}
+              onItemClick={(item, _index, event) => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey) return; // let the browser open a new tab
+                event.preventDefault();
+                navigate(item.url);
+              }}
+            />
             <Pagination page={d.page} pageSize={d.pageSize} total={d.total} onPage={(p) => set({ page: p })} />
           </>
         )}

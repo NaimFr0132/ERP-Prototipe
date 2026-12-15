@@ -1,0 +1,68 @@
+# Jalankan semuanya: docker compose up --build
+# Toko: http://localhost:4000   Admin Odoo: http://localhost:8069 (admin / admin)
+# Port hanya dibuka untuk laptop ini (127.0.0.1), karena password bawaannya mudah ditebak.
+name: ruangkarya
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-odoo}
+      POSTGRES_DB: postgres
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "odoo"]
+      interval: 3s
+      retries: 20
+
+  odoo:
+    build: { context: ., target: odoo }
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: ${DB_PASSWORD:-odoo}
+      API_PASSWORD: ${ODOO_API_PASSWORD:-ruangkarya-lokal}
+    # Pertama kali: pasang modul + data contoh. Berikutnya: perbarui modul, data tetap.
+    # Lalu samakan password user API dengan yang dipakai toko, baru nyalakan server.
+    command:
+      - bash
+      - -ec
+      - |
+        installed=$$(PGPASSWORD="$$PASSWORD" psql -h db -U odoo -d toko_baju -tAc "select 1 from ir_module_module where name='toko_baju' and state in ('installed', 'to upgrade')" 2>/dev/null || true)
+        if [ "$$installed" = 1 ]; then mode=-u; else mode=-i; fi
+        /entrypoint.sh odoo -d toko_baju $$mode toko_baju --stop-after-init --no-http
+        echo "import os; env.ref('toko_baju.user_ruangkarya_api').password = os.environ['API_PASSWORD']; env.cr.commit()" | /entrypoint.sh odoo shell -d toko_baju --no-http
+        exec /entrypoint.sh odoo -d toko_baju
+    ports:
+      - "127.0.0.1:8069:8069"
+    volumes:
+      - odoo:/var/lib/odoo
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8069/web/health"]
+      interval: 5s
+      start_period: 10m
+    restart: unless-stopped
+
+  toko:
+    build: { context: ., target: toko }
+    depends_on:
+      odoo: { condition: service_healthy }
+    environment:
+      ODOO_URL: http://odoo:8069
+      ODOO_DB: toko_baju
+      ODOO_USER: ruangkarya_api
+      ODOO_PASSWORD: ${ODOO_API_PASSWORD:-ruangkarya-lokal}
+      PAYMENT_CHANNEL: ${PAYMENT_CHANNEL:-}
+      PAYMENT_ACCOUNT_NAME: ${PAYMENT_ACCOUNT_NAME:-}
+      CONTACT_INFO: ${CONTACT_INFO:-}
+    ports:
+      - "127.0.0.1:4000:4000"
+    restart: unless-stopped
+
+volumes:
+  db:
+  odoo:

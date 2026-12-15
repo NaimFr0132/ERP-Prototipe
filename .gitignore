@@ -1,6 +1,6 @@
 node_modules/
 frontend/dist/
-backend/.env
+.env
 backend/storage/
 __pycache__/
 RUNNING.md

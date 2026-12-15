@@ -167,6 +167,11 @@ a.card:hover, .card:focus-within { transform: translateY(-2px); border-color: va
 .price-lg { font-size: 26px; margin-bottom: var(--space-3); }
 .img-missing { display: grid; place-items: center; background: var(--surface-raised); color: var(--text-muted); font-size: 14px; text-align: center; padding: var(--space-4); width: 100%; }
 
+/* Darker caption than the React Bits default, so prices stay readable on white product photos. */
+.catalog-masonry .masonry__caption { padding: var(--space-12) var(--space-4) var(--space-4); background: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.7) 40%, rgb(0 0 0 / 0.85)); }
+.catalog-masonry .masonry__title { font-size: 17px; }
+.catalog-masonry .masonry__text { font-size: 14px; opacity: 1; }
+
 /* ---------- Rails ---------- */
 .section-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; margin-bottom: var(--space-4); }
 .section-head h2 { margin: 0; }
