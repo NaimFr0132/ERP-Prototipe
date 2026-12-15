@@ -1,0 +1,51 @@
+<odoo>
+  <record id="lookbook_view_kanban" model="ir.ui.view">
+    <field name="name">toko_baju.lookbook.kanban</field>
+    <field name="model">toko_baju.lookbook</field>
+    <field name="arch" type="xml">
+      <kanban default_order="sequence, id desc">
+        <field name="id"/>
+        <templates>
+          <t t-name="kanban-box">
+            <div class="oe_kanban_global_click o_kanban_record_has_image_fill">
+              <field name="image_128" widget="image" class="o_kanban_image_fill_left" options="{'zoom': true, 'preview_image': 'image_128'}"/>
+              <div class="oe_kanban_details">
+                <strong><field name="name"/></strong>
+                <div><field name="product_tmpl_id"/></div>
+              </div>
+            </div>
+          </t>
+        </templates>
+      </kanban>
+    </field>
+  </record>
+
+  <record id="lookbook_view_form" model="ir.ui.view">
+    <field name="name">toko_baju.lookbook.form</field>
+    <field name="model">toko_baju.lookbook</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}" required="1"/>
+          <div class="oe_title"><h1><field name="name" placeholder="Judul foto"/></h1></div>
+          <group>
+            <field name="product_tmpl_id"/>
+            <field name="caption"/>
+            <field name="sequence"/>
+            <field name="active" widget="boolean_toggle" string="Tampil"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_lookbook" model="ir.actions.act_window">
+    <field name="name">Lookbook</field>
+    <field name="res_model">toko_baju.lookbook</field>
+    <field name="view_mode">kanban,form</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">Tambah foto lookbook pertama</p>
+      <p>Foto di sini tampil di halaman Lookbook RuangKarya.</p>
+    </field>
+  </record>
+</odoo>

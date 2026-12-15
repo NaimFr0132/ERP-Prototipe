@@ -1,0 +1,42 @@
+<odoo>
+  <record id="product_template_form_ruangkarya" model="ir.ui.view">
+    <field name="name">product.template.form.ruangkarya</field>
+    <field name="model">product.template</field>
+    <field name="inherit_id" ref="product.product_template_only_form_view"/>
+    <field name="arch" type="xml">
+      <field name="categ_id" position="after">
+        <field name="rk_published"/>
+        <field name="min_qty" invisible="type != 'product'"/>
+      </field>
+    </field>
+  </record>
+
+  <record id="product_template_search_ruangkarya" model="ir.ui.view">
+    <field name="name">product.template.search.ruangkarya</field>
+    <field name="model">product.template</field>
+    <field name="inherit_id" ref="product.product_template_search_view"/>
+    <field name="arch" type="xml">
+      <filter name="filter_to_sell" position="before">
+        <filter string="Tampil di RuangKarya" name="rk_published" domain="[('rk_published', '=', True)]"/>
+      </filter>
+    </field>
+  </record>
+
+  <record id="action_low_stock" model="ir.actions.act_window">
+    <field name="name">Stok Rendah</field>
+    <field name="res_model">product.product</field>
+    <field name="view_mode">tree,form</field>
+    <field name="domain">[('is_low_stock', '=', True)]</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">Semua varian stoknya aman.</p>
+      <p>Varian muncul di sini bila stoknya di bawah "Stok Minimum per Varian" pada produknya.</p>
+    </field>
+  </record>
+
+  <record id="action_rk_products" model="ir.actions.act_window">
+    <field name="name">Produk Toko</field>
+    <field name="res_model">product.template</field>
+    <field name="view_mode">kanban,tree,form</field>
+    <field name="context">{'search_default_rk_published': 1, 'default_rk_published': True, 'default_detailed_type': 'product'}</field>
+  </record>
+</odoo>

@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_lookbook_user,lookbook user,model_toko_baju_lookbook,base.group_user,1,0,0,0
+access_lookbook_manager,lookbook manager,model_toko_baju_lookbook,sales_team.group_sale_manager,1,1,1,1

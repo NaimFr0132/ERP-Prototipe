@@ -1,0 +1,30 @@
+<odoo>
+  <record id="sale_order_form_ruangkarya" model="ir.ui.view">
+    <field name="name">sale.order.form.ruangkarya</field>
+    <field name="model">sale.order</field>
+    <field name="inherit_id" ref="sale.view_order_form"/>
+    <field name="arch" type="xml">
+      <field name="payment_term_id" position="after">
+        <field name="rk_payment_state" invisible="origin != 'RuangKarya'"/>
+        <field name="rk_rejection_note" invisible="rk_payment_state != 'rejected'" required="rk_payment_state == 'rejected'"/>
+      </field>
+    </field>
+  </record>
+
+  <record id="action_rk_orders" model="ir.actions.act_window">
+    <field name="name">Pesanan Online</field>
+    <field name="res_model">sale.order</field>
+    <field name="view_mode">tree,form</field>
+    <field name="domain">[('origin', '=', 'RuangKarya')]</field>
+  </record>
+
+  <record id="action_rk_payments_to_check" model="ir.actions.act_window">
+    <field name="name">Bukti Transfer Masuk</field>
+    <field name="res_model">sale.order</field>
+    <field name="view_mode">tree,form</field>
+    <field name="domain">[('origin', '=', 'RuangKarya'), ('rk_payment_state', '=', 'submitted'), ('state', 'in', ('draft', 'sent'))]</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">Tidak ada bukti transfer yang menunggu dicek.</p>
+    </field>
+  </record>
+</odoo>

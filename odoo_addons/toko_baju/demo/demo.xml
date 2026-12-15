@@ -1,0 +1,114 @@
+<odoo>
+  <!-- Data contoh: semua nama, harga, dan foto bisa diganti admin di Odoo. -->
+  <record id="attr_ukuran" model="product.attribute"><field name="name">Ukuran</field><field name="display_type">pills</field></record>
+  <record id="attr_warna" model="product.attribute"><field name="name">Warna</field><field name="display_type">pills</field></record>
+  <record id="ukuran_s" model="product.attribute.value"><field name="name">S</field><field name="sequence">0</field><field name="attribute_id" ref="attr_ukuran"/></record>
+  <record id="ukuran_m" model="product.attribute.value"><field name="name">M</field><field name="sequence">1</field><field name="attribute_id" ref="attr_ukuran"/></record>
+  <record id="ukuran_l" model="product.attribute.value"><field name="name">L</field><field name="sequence">2</field><field name="attribute_id" ref="attr_ukuran"/></record>
+  <record id="ukuran_xl" model="product.attribute.value"><field name="name">XL</field><field name="sequence">3</field><field name="attribute_id" ref="attr_ukuran"/></record>
+  <record id="warna_hitam" model="product.attribute.value"><field name="name">Hitam</field><field name="sequence">0</field><field name="attribute_id" ref="attr_warna"/></record>
+  <record id="warna_putih" model="product.attribute.value"><field name="name">Putih</field><field name="sequence">1</field><field name="attribute_id" ref="attr_warna"/></record>
+  <record id="warna_navy" model="product.attribute.value"><field name="name">Navy</field><field name="sequence">2</field><field name="attribute_id" ref="attr_warna"/></record>
+  <record id="warna_merah" model="product.attribute.value"><field name="name">Merah</field><field name="sequence">3</field><field name="attribute_id" ref="attr_warna"/></record>
+  <record id="warna_biru" model="product.attribute.value"><field name="name">Biru</field><field name="sequence">4</field><field name="attribute_id" ref="attr_warna"/></record>
+  <record id="warna_khaki" model="product.attribute.value"><field name="name">Khaki</field><field name="sequence">5</field><field name="attribute_id" ref="attr_warna"/></record>
+  <record id="kategori_atasan" model="product.category"><field name="name">Atasan</field><field name="parent_id" ref="product.product_category_all"/></record>
+  <record id="kategori_bawahan" model="product.category"><field name="name">Bawahan</field><field name="parent_id" ref="product.product_category_all"/></record>
+  <record id="kategori_outer" model="product.category"><field name="name">Outer</field><field name="parent_id" ref="product.product_category_all"/></record>
+  <record id="produk_kaos" model="product.template">
+    <field name="name">Kaos Polos Premium</field>
+    <field name="detailed_type">product</field>
+    <field name="categ_id" ref="kategori_atasan"/>
+    <field name="list_price">89000</field>
+    <field name="taxes_id" eval="[Command.clear()]"/>
+    <field name="rk_published" eval="True"/>
+    <field name="min_qty">5</field>
+    <field name="description_sale">Kaos katun combed 30s, adem dan tidak mudah melar.</field>
+    <field name="image_1920" type="base64" file="toko_baju/static/img/kaos.jpg"/>
+    <field name="attribute_line_ids" eval="[
+      Command.create({'attribute_id': ref('attr_ukuran'), 'value_ids': [Command.set([ref('ukuran_s'), ref('ukuran_m'), ref('ukuran_l'), ref('ukuran_xl')])]}),
+      Command.create({'attribute_id': ref('attr_warna'), 'value_ids': [Command.set([ref('warna_hitam'), ref('warna_putih'), ref('warna_navy')])]}),
+    ]"/>
+  </record>
+  <record id="produk_kemeja" model="product.template">
+    <field name="name">Kemeja Flanel Kotak</field>
+    <field name="detailed_type">product</field>
+    <field name="categ_id" ref="kategori_atasan"/>
+    <field name="list_price">179000</field>
+    <field name="taxes_id" eval="[Command.clear()]"/>
+    <field name="rk_published" eval="True"/>
+    <field name="min_qty">5</field>
+    <field name="description_sale">Flanel tebal untuk gaya kasual sehari-hari.</field>
+    <field name="image_1920" type="base64" file="toko_baju/static/img/kemeja.jpg"/>
+    <field name="attribute_line_ids" eval="[
+      Command.create({'attribute_id': ref('attr_ukuran'), 'value_ids': [Command.set([ref('ukuran_s'), ref('ukuran_m'), ref('ukuran_l'), ref('ukuran_xl')])]}),
+      Command.create({'attribute_id': ref('attr_warna'), 'value_ids': [Command.set([ref('warna_merah'), ref('warna_biru')])]}),
+    ]"/>
+  </record>
+  <record id="produk_hoodie" model="product.template">
+    <field name="name">Hoodie Oversize</field>
+    <field name="detailed_type">product</field>
+    <field name="categ_id" ref="kategori_outer"/>
+    <field name="list_price">229000</field>
+    <field name="taxes_id" eval="[Command.clear()]"/>
+    <field name="rk_published" eval="True"/>
+    <field name="min_qty">5</field>
+    <field name="description_sale">Fleece lembut dengan potongan longgar.</field>
+    <field name="image_1920" type="base64" file="toko_baju/static/img/hoodie.jpg"/>
+    <field name="attribute_line_ids" eval="[
+      Command.create({'attribute_id': ref('attr_ukuran'), 'value_ids': [Command.set([ref('ukuran_s'), ref('ukuran_m'), ref('ukuran_l'), ref('ukuran_xl')])]}),
+      Command.create({'attribute_id': ref('attr_warna'), 'value_ids': [Command.set([ref('warna_hitam'), ref('warna_khaki')])]}),
+    ]"/>
+  </record>
+  <record id="produk_chino" model="product.template">
+    <field name="name">Celana Chino Slim</field>
+    <field name="detailed_type">product</field>
+    <field name="categ_id" ref="kategori_bawahan"/>
+    <field name="list_price">199000</field>
+    <field name="taxes_id" eval="[Command.clear()]"/>
+    <field name="rk_published" eval="True"/>
+    <field name="min_qty">5</field>
+    <field name="description_sale">Bahan twill stretch, nyaman untuk kerja dan nongkrong.</field>
+    <field name="image_1920" type="base64" file="toko_baju/static/img/chino.jpg"/>
+    <field name="attribute_line_ids" eval="[
+      Command.create({'attribute_id': ref('attr_ukuran'), 'value_ids': [Command.set([ref('ukuran_s'), ref('ukuran_m'), ref('ukuran_l'), ref('ukuran_xl')])]}),
+      Command.create({'attribute_id': ref('attr_warna'), 'value_ids': [Command.set([ref('warna_khaki'), ref('warna_navy'), ref('warna_hitam')])]}),
+    ]"/>
+  </record>
+  <record id="produk_jaket" model="product.template">
+    <field name="name">Jaket Denim Klasik</field>
+    <field name="detailed_type">product</field>
+    <field name="categ_id" ref="kategori_outer"/>
+    <field name="list_price">299000</field>
+    <field name="taxes_id" eval="[Command.clear()]"/>
+    <field name="rk_published" eval="True"/>
+    <field name="min_qty">5</field>
+    <field name="description_sale">Denim 14 oz dengan kancing logam.</field>
+    <field name="image_1920" type="base64" file="toko_baju/static/img/jaket.jpg"/>
+    <field name="attribute_line_ids" eval="[
+      Command.create({'attribute_id': ref('attr_ukuran'), 'value_ids': [Command.set([ref('ukuran_s'), ref('ukuran_m'), ref('ukuran_l'), ref('ukuran_xl')])]}),
+      Command.create({'attribute_id': ref('attr_warna'), 'value_ids': [Command.set([ref('warna_biru')])]}),
+    ]"/>
+  </record>
+  <record id="look1" model="toko_baju.lookbook">
+    <field name="name">Kasual Akhir Pekan</field>
+    <field name="caption">Kaos polos dipadu chino, simpel untuk jalan santai.</field>
+    <field name="sequence">0</field>
+    <field name="product_tmpl_id" ref="produk_kaos"/>
+    <field name="image_1920" type="base64" file="toko_baju/static/img/look1.jpg"/>
+  </record>
+  <record id="look2" model="toko_baju.lookbook">
+    <field name="name">Siap Ngantor</field>
+    <field name="caption">Flanel kotak dengan chino slim.</field>
+    <field name="sequence">1</field>
+    <field name="product_tmpl_id" ref="produk_kemeja"/>
+    <field name="image_1920" type="base64" file="toko_baju/static/img/look2.jpg"/>
+  </record>
+  <record id="look3" model="toko_baju.lookbook">
+    <field name="name">Musim Hujan</field>
+    <field name="caption">Hoodie oversize untuk hari yang dingin.</field>
+    <field name="sequence">2</field>
+    <field name="product_tmpl_id" ref="produk_hoodie"/>
+    <field name="image_1920" type="base64" file="toko_baju/static/img/look3.jpg"/>
+  </record>
+</odoo>

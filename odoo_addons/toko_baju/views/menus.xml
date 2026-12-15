@@ -1,0 +1,8 @@
+<odoo>
+  <menuitem id="menu_ruangkarya" name="RuangKarya" parent="sale.sale_menu_root" sequence="4"/>
+  <menuitem id="menu_rk_payments" name="Bukti Transfer Masuk" parent="menu_ruangkarya" action="action_rk_payments_to_check" sequence="1"/>
+  <menuitem id="menu_rk_orders" name="Pesanan Online" parent="menu_ruangkarya" action="action_rk_orders" sequence="2"/>
+  <menuitem id="menu_rk_products" name="Produk Toko" parent="menu_ruangkarya" action="action_rk_products" sequence="3"/>
+  <menuitem id="menu_rk_low_stock" name="Stok Rendah" parent="menu_ruangkarya" action="action_low_stock" sequence="4"/>
+  <menuitem id="menu_rk_lookbook" name="Lookbook" parent="menu_ruangkarya" action="action_lookbook" sequence="5"/>
+</odoo>

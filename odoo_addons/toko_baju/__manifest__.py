@@ -1,0 +1,20 @@
+{
+    'name': 'Toko Baju RuangKarya',
+    'version': '17.0.1.0.0',
+    'category': 'Sales',
+    'summary': 'Back office toko baju RuangKarya: varian ukuran/warna, stok minimum, lookbook, pesanan online',
+    'depends': ['sale_management', 'sale_stock'],
+    'data': [
+        'security/ir.model.access.csv',
+        'data/api_user.xml',
+        'views/product_views.xml',
+        'views/sale_order_views.xml',
+        'views/lookbook_views.xml',
+        'views/menus.xml',
+    ],
+    'demo': ['demo/demo.xml'],
+    'post_init_hook': 'post_init_hook',
+    'installable': True,
+    'application': True,
+    'license': 'LGPL-3',
+}
